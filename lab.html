@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>My Web Portfolio</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+    <link rel="stylesheet" href="css/aos.css">
+    <link rel="stylesheet" href="css/ionicons.min.css">
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/icomoon.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+   
+    body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #222;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: left;
+            flex-grow: 1;
+        }
+        header {
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid #444;
+        }
+        header h1 {
+            color: #fff;
+            margin-bottom: 0;
+            font-size: 2rem;
+        }
+        main {
+            padding: 20px 0;
+            text-align: center; 
+        }
+        footer {
+            background-color: #333;
+            color: #eee;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+    
+        .modal {
+            display: block; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #333;
+            color: #eee;
+            padding: 15px; 
+            border-radius: 10px;
+            border: 1px solid #555;
+            width: 95%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s;
+            overflow-y: auto;
+
+            margin: auto;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px; 
+            padding-bottom: 10px;
+            border-bottom: 1px solid #555;
+        }
+        .modal-header h2 {
+            text-align: center;
+            margin: 0;
+            color: #ffc107;
+            font-size: 1.5rem;
+        }
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+            display: none; 
+        }
+        .close-button:hover {
+            color: #ffc107;
+        }
+
+        .quiz-section {
+            margin-bottom: 25px; 
+            padding: 0;
+            border-radius: 5px;
+        }
+        .quiz-section h2 {
+            color: #ffc107;
+            margin-bottom: 8px; 
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .quiz-section p {
+            line-height: 1.7;
+            color: #eee;
+            margin-bottom: 8px; 
+        }
+        .quiz-section img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px; 
+            border-radius: 5px;
+            border: 1px solid #555;
+        }
+        .quiz-section .date-score {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        a {
+            color: #ffc107;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #ffdb5e;
+            text-decoration: underline;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px; 
+            color: #e6b31a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size:x-large;
+            cursor: pointer; 
+        }
+        .back-link:hover {
+            color: #ded0d2;
+        }
+
+        #quizzes-trigger {
+            display: none; 
+            padding: 12px 25px;
+            background-color: #ffc107;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        #quizzes-trigger:hover {
+            background-color: #ffdb5e;
+        }
+
+      
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px; 
+            background-color: #272728; 
+            padding: 10px; 
+            border-radius: 5px; 
+        }
+        .quiz-image-container {
+            margin-bottom: 10px; 
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #555;
+            background-color: #272728;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            cursor: pointer; 
+        }
+        .quiz-image {
+            width: 100%; 
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease-in-out; 
+        }
+       
+        .quiz-details {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+            padding: 8px; 
+            background-color: #444;
+            border-radius: 0 0 5px 5px;
+        }
+        .quiz-title{
+            color: #e8c869;
+            font-size: 1.2rem;
+            margin-bottom: 8px; 
+            font-weight: bold;
+            background: transparent; 
+            padding: 0; 
+        }
+
+       
+        #zoom-modal {
+            display: none;
+            position: fixed;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        #zoom-modal .zoom-content {
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            margin: auto;
+            cursor: pointer; 
+        }
+    
+
+</style>
+</head>
+<body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Portfolio</a>
+            <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Menu
+            </button>
+
+            <main class="container" id="quizzes-section">
+                <header>
+                    <h1>Quizzes & Lab Work</h1>
+                </header>
+
+
+                <div id="quizzes-modal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 style="font-size: 2em;"> <b>LABORATORY ACTIVITIES</b></h2>
+                        </div>
+                
+                        <div class="quiz-container">
+                            <h2 class="quiz-title" style="background: transparent; color: inherit; font-weight: normal;">
+                                <span style="color: rgb(217, 222, 113); font-weight: bold;">MIDTERM PERIOD: LAB 1</span> 
+                            </h2>
+                            <div class="quiz-images-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 10px; align-items: center; padding: 10px; background-color: #272728; border-radius: 5px;">
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.1_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/lab1.jpg" alt="Lab 1" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="images/lab work/pa1.jpg" alt="lab 1, image 1" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.2_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/pa2.jpg" alt="Lab 1 Image 2" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="images/lab work/pa3.jpg" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.3_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/pa3.jpg" alt="Lab 2 Image 3" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quiz-details">
+                            </div>
+                        </div>
+                
+
+
+
+
+                        <div class="quiz-container">
+                            <h2 class="quiz-title" style="background: transparent; color: inherit; font-weight: normal;">
+                                <span style="color: rgb(217, 222, 113); font-weight: bold;">MIDTERM PERIOD: LAB 2</span> 
+                            </h2>
+                            <div class="quiz-images-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 10px; align-items: center; padding: 10px; background-color: #272728; border-radius: 5px;">
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.1_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/lab2.1.jpg" alt="Lab 2 Image 1" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 1" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.2_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/lab2.2.jpg" alt="Lab 2 Image 2" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 2" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.3_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/lab2.3.jpg" alt="Lab 2 Image 3" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.3_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/login_midtermupdated.jpg" alt="Lab 2 Image 3" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 80%; max-height: 70%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="quiz-details">
+                            </div>
+                        </div>
+
+                          <div class="quiz-container">
+                            <h2 class="quiz-title" style="background: transparent; color: inherit; font-weight: normal;">
+                                <span style="color: rgb(217, 222, 113); font-weight: bold;">FINAL PERIOD: LAB 1</span> 
+                            </h2>
+                            <div class="quiz-images-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 10px; align-items: center; padding: 10px; background-color: #272728; border-radius: 5px;">
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.1_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/lab1finals.jpg" alt="Lab 1 finals" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                    
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quiz-details">
+                            </div>
+                        </div>
+
+                          <div class="quiz-container">
+                            <h2 class="quiz-title" style="background: transparent; color: inherit; font-weight: normal;">
+                                <span style="color: rgb(217, 222, 113); font-weight: bold;">FINAL PERIOD: LAB 2</span> 
+                            </h2>
+                            <div class="quiz-images-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 10px; align-items: center; padding: 10px; background-color: #272728; border-radius: 5px;">
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.1_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/lab2finals.jpg" alt="Lab 2 finals" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                    
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quiz-details">
+                            </div>
+                        </div>
+
+                            <div class="quiz-container">
+                            <h2 class="quiz-title" style="background: transparent; color: inherit; font-weight: normal;">
+                                <span style="color: rgb(217, 222, 113); font-weight: bold;">FINAL PERIOD: LAB 3</span> 
+                            </h2>
+                            <div class="quiz-images-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 10px; align-items: center; padding: 10px; background-color: #272728; border-radius: 5px;">
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.1_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/labmeow.finals.png" alt="TEXT-TO-SPEECH-APP" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                    
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quiz-details">
+                            </div>
+                        </div>
+
+                        <div class="quiz-container">
+                            <h2 class="quiz-title" style="background: transparent; color: inherit; font-weight: normal;">
+                                <span style="color: rgb(217, 222, 113); font-weight: bold;">FINAL PERIOD: LAB 4</span> 
+                            </h2>
+                            <div class="quiz-images-container" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 10px; align-items: center; padding: 10px; background-color: #272728; border-radius: 5px;">
+                                <div class="quiz-image-wrapper" style="width: 90%; position: relative;">
+                                    <a href="#" data-large-image="images/lab work/lab2.1_large.jpg" style="display: block; cursor: pointer;">
+                                        <img src="images/lab work/lab4finals.jpg" alt="MULTIMEDIA-JOURNAL-APP" class="lab-thumbnail" style="width: 100%; height: auto; display: block;">
+                                    </a>
+                    
+                                    <div class="expanded-image-container" style="display: none; position: absolute; top: 0; left: 0; background-color: rgba(0,0,0,0.9); width: 100%; height: 100%; justify-content: center; align-items: center; z-index: 1001;">
+                                        <img src="" alt="Large Lab 2 Image 3" class="expanded-image" style="max-width: 90%; max-height: 90%;">
+                                        <button class="close-expanded" style="position: absolute; top: 15px; right: 15px; color: #fff; font-size: 24px; font-weight: bold; background: none; border: none; cursor: pointer;">&times;</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quiz-details">
+                            </div>
+                        </div>
+                
+                
+                        <a href="index.html#blog-section" onclick="goBack(); return false;" class="back-link"><U>BACK</U></a>
+                    </div>
+                </div>
+                
+                <div id="zoom-modal" class="modal" style="display: none;" onclick="this.style.display='none'">
+                    <span class="close" style="position: absolute; top: 15px; right: 35px; color: #f1f1f1; font-size: 40px; font-weight: bold; transition: 0.3s;">&times;</span>
+                    <img class="zoom-content" id="img01" style="max-width: 90%; max-height: 90%; margin: auto; display: block;">
+                    <div id="caption" style="margin: auto; display: block; width: 80%; text-align: center; color: #ccc; padding: 10px 0; height: 150px;"></div>
+                </div>
+
+            </main>
+
+    <footer>
+        <p>&copy; 2025 Quizzes & Lab Work. All rights reserved.</p>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        (function($) {
+            "use strict";
+            $(document).ready(function() {
+
+                var nav = $('nav');
+                var scroll = $('.scrolltop');
+                var scrollShow = 1000;
+
+                $(window).scroll(function() {
+                    if ($(this).scrollTop() > 100) {
+                        nav.addClass('scrolled');
+                        scroll.fadeIn();
+                    } else {
+                        nav.removeClass('scrolled');
+                        scroll.fadeOut();
+                    }
+                });
+
+                const modal = document.getElementById("quizzes-modal");
+                const closeButton = document.getElementById("close-modal");
+                const quizzesLink = $('a[href="#quizzes-section"]');
+                const backLink = $('.back-link'); 
+                const quizzesSection = $('#quizzes-section'); 
+                const zoomModal = document.getElementById("zoom-modal");
+                const zoomImage = document.getElementById("img01");
+
+              
+                closeButton.addEventListener("click", () => {
+                    modal.style.display = "none";
+                });
+
+                window.addEventListener("click", (event) => {
+                    if (event.target === modal) {
+                        modal.style.display = "none";
+                    }
+                    if (event.target === zoomModal) {
+                        zoomModal.style.display = "none";
+                    }
+                });
+
+           
+                quizzesLink.on('click', function(e) {
+                    e.preventDefault(); 
+                    modal.style.display = "flex"; 
+                    
+                    $('.nav-item').removeClass('active');
+                   
+                    $(this).closest('.nav-item').addClass('active');
+                });
+
+              
+                backLink.on('click', function(e) {
+                    e.preventDefault(); 
+                    modal.style.display = "none"; 
+
+                 
+                    $('html, body').animate({
+                        scrollTop: quizzesSection.offset().top
+                    }, 500); 
+                });
+
+                function goBack() {
+                    window.history.back();
+                }
+
+              
+                const lab1ImageContainer = document.querySelector(".quiz-image-container");
+                if (lab1ImageContainer) {
+                    lab1ImageContainer.style.cursor = 'pointer';
+                    lab1ImageContainer.addEventListener('click', function() {
+                        const imageUrl = this.getAttribute('data-image');
+                        zoomImage.src = imageUrl;
+                        zoomModal.style.display = "flex";
+                    });
+                }
+
+                const lab2Images = document.querySelectorAll(".quiz-images-container a");
+                lab2Images.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault(); 
+                        const imageUrl = this.getAttribute('data-zoom-image');
+                        zoomImage.src = imageUrl;
+                        zoomModal.style.display = "flex";
+                    });
+                });
+
+            });
+        })(jQuery);
+
+    </script>
+</body>
+</html>
